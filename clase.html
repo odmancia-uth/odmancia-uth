@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var t;try{t=localStorage.getItem('tema');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<title>Actividades para la clase</title>
+<style>
+  :root{--bg:#eef1f4;--card:#fff;--ink:#1b2a41;--mut:#5a6577;--line:#dde2e9;--ac:#0f766e;--acx:#0b5d57;--ok:#0f6b4a;--okbg:#e3f4ec;--bad:#b42318}
+  :root[data-theme="dark"]{--bg:#0e1522;--card:#162033;--ink:#eaf0f8;--mut:#98a6bb;--line:#26334a;--ac:#2fb5a8;--acx:#52cbbf;--ok:#6fd9a8;--okbg:#10352a;--bad:#ff8a80}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:640px;margin:0 auto;padding:22px 16px 60px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;border-top:4px solid var(--ac);padding:20px;margin-bottom:16px}
+  h1{margin:0 0 6px;font:600 1.4rem/1.3 Georgia,serif} h2{margin:0 0 10px;font-size:1.02rem}
+  p{margin:0 0 10px} .mut{color:var(--mut);font-size:.9rem}
+  label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+  button,.btn{font-family:inherit;font-size:.95rem;font-weight:600;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+  .pri{background:var(--ac);border-color:var(--ac);color:#fff} .pri:hover{background:var(--acx)}
+  button:disabled{opacity:.5;cursor:default} .del{color:var(--bad)}
+  :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+  .tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .tipo{text-align:left;padding:12px} .tipo.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)} .tipo small{display:block;font-weight:400;color:var(--mut);margin-top:2px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .chip{display:inline-block;padding:2px 11px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--okbg);color:var(--ok)} .chip.off{background:var(--line);color:var(--mut)}
+  .code{font:700 2.4rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--ac);margin:6px 0}
+  .opt{display:block;width:100%;text-align:left;margin-top:8px;padding:13px 14px}
+  .bar{position:relative;margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:9px 12px}
+  .bar i{position:absolute;inset:0 auto 0 0;background:var(--ac);opacity:.2;transition:width .4s}
+  .bar.ok{border-color:var(--ok)} .bar.ok i{background:var(--ok);opacity:.35}
+  .bar span{position:relative;display:flex;justify-content:space-between;gap:10px}
+  .nube{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;align-items:center;padding:8px 0;line-height:1.1}
+  .preg{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+  .preg:first-child{border-top:0} .preg b{font-weight:600;overflow-wrap:anywhere}
+  .qr img{width:180px;height:180px;border-radius:8px;background:#fff;padding:6px;image-rendering:pixelated;margin-top:10px}
+  .msg{color:var(--bad);min-height:1.3em;font-size:.9rem;margin:8px 0 0} .hide{display:none!important}
+  a{color:var(--ac)}
+
+  /* Identidad visual compartida: aurora, relieve y entrada suave */
+  body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(30px);
+    background:radial-gradient(38% 32% at 18% 18%,rgba(15,118,110,.26),transparent 70%),radial-gradient(34% 30% at 85% 14%,rgba(99,102,241,.2),transparent 70%),radial-gradient(40% 34% at 70% 90%,rgba(245,158,11,.13),transparent 70%)}
+  :root[data-theme="dark"] body::before{background:radial-gradient(38% 32% at 18% 18%,rgba(47,181,168,.28),transparent 70%),radial-gradient(34% 30% at 85% 14%,rgba(99,102,241,.28),transparent 70%),radial-gradient(40% 34% at 70% 90%,rgba(245,158,11,.12),transparent 70%)}
+  .box{border-radius:18px;box-shadow:0 26px 44px -30px rgba(15,23,42,.5),0 8px 16px -12px rgba(15,23,42,.25);transition:translate .2s,box-shadow .2s}
+  .box:hover{translate:0 -2px}
+  .pri{background:linear-gradient(135deg,var(--ac),var(--acx));box-shadow:0 10px 18px -10px var(--ac)}
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes sube{from{opacity:0;translate:0 18px}}
+    .box{animation:sube .6s cubic-bezier(.2,.8,.2,1) backwards}
+    .box:nth-child(2){animation-delay:.08s}.box:nth-child(3){animation-delay:.16s}.box:nth-child(4){animation-delay:.24s}
+  }
+
+  /* Asistentes virtuales flotantes */
+  .ma-fab{position:fixed;right:18px;bottom:18px;z-index:1001;border:0;border-radius:999px;
+    padding:12px 17px;background:linear-gradient(135deg,#0f766e,#155e75);color:#fff;
+    box-shadow:0 10px 28px #0f172a40;display:flex;align-items:center;gap:9px}
+  .ma-fab .ma-dot{width:9px;height:9px;border-radius:50%;background:#86efac;box-shadow:0 0 0 4px #86efac33}
+  .ma-panel{position:fixed;right:18px;bottom:78px;width:min(390px,calc(100vw - 24px));z-index:1001;
+    background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;
+    box-shadow:0 22px 60px #0f172a55;padding:15px;transform-origin:bottom right}
+  .ma-panel[hidden]{display:none}
+  .ma-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+  .ma-head strong{font-size:.98rem}.ma-close{padding:5px 10px}
+  .ma-sub{font-size:.82rem;color:var(--mut);margin:0 0 12px}
+  .ma-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+  .ma-avatar{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--bg);
+    padding:6px 3px;color:var(--ink);font-size:.68rem;line-height:1.2;text-align:center}
+  .ma-avatar img{display:block;width:100%;height:82px;object-fit:contain;object-position:center bottom;
+    filter:drop-shadow(0 5px 5px #0f172a24);animation:maFloat 3s ease-in-out infinite}
+  .ma-avatar:nth-child(2) img{animation-delay:.35s}.ma-avatar:nth-child(3) img{animation-delay:.7s}
+  .ma-avatar:nth-child(4) img{animation-delay:1.05s}.ma-avatar:nth-child(5) img{animation-delay:1.4s}
+  .ma-avatar:hover,.ma-avatar:focus-visible{border-color:var(--ac);transform:translateY(-3px)}
+  .ma-avatar[aria-pressed="true"]{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 25%,transparent)}
+  .ma-bubble{display:flex;align-items:center;gap:9px;min-height:58px;margin-top:11px;padding:10px 12px;
+    border:1px solid var(--line);border-radius:13px;background:var(--bg);font-size:.87rem}
+  .ma-bubble-text{flex:1}.ma-speak{padding:6px 9px;font-size:.76rem;white-space:nowrap}
+  @keyframes maFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(1deg)}}
+  @media(max-width:420px){.ma-fab{right:12px;bottom:12px}.ma-panel{right:12px;bottom:70px;padding:11px}.ma-avatar img{height:68px}}
+  @media(prefers-reduced-motion:reduce){.ma-avatar img{animation:none}.ma-avatar{transition:none}}
+
+
+  /* Perfil dinámico del estudiante y compañero virtual */
+  .ma-profile{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);
+    border-radius:15px;background:var(--bg);margin:10px 0}
+  .ma-profile img{width:76px;height:88px;object-fit:contain;filter:drop-shadow(0 6px 6px #0f172a25)}
+  .ma-profile-info{min-width:0;flex:1}.ma-profile-info strong{display:block;font-size:.96rem}
+  .ma-profile-info small{display:block;color:var(--mut);font-size:.76rem}
+  .ma-edit{padding:7px 10px;font-size:.78rem}
+  .ma-editor{display:grid;grid-template-columns:1fr auto;gap:7px;margin:8px 0}
+  .ma-editor input,.ma-voice select{min-width:0;width:100%;padding:9px;border:1px solid var(--line);
+    border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+  .ma-editor .ma-actions{grid-column:1/-1;display:flex;gap:7px;flex-wrap:wrap}
+  .ma-editor[hidden]{display:none}
+  .ma-voice{display:flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:.8rem;color:var(--mut)}
+  .ma-voice select{flex:1;font-size:.8rem;padding:7px}
+  .ma-fab{padding-left:9px}
+  .ma-fab img{width:34px;height:34px;object-fit:contain;background:#ffffff18;border-radius:50%}
+  .ma-profile img.ma-react{animation:maReact .55s ease}
+  @keyframes maReact{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-9px) scale(1.06)}70%{transform:translateY(1px) scale(.98)}}
+  .ma-avatar{transition:transform .18s,border-color .18s,box-shadow .18s}
+  .ma-voice-status{font-size:.75rem;color:var(--mut);margin:7px 2px 0;min-height:1em}
+  #maListen[aria-pressed="true"]{background:#b91c1c;color:white;border-color:#b91c1c;animation:maPulse 1s infinite}
+  .ma-profile img.ma-talking{animation:maTalk .22s ease-in-out infinite alternate}
+  @keyframes maTalk{from{transform:scaleY(1) translateY(0)}to{transform:scaleY(.96) translateY(-2px)}}
+  @keyframes maPulse{50%{box-shadow:0 0 0 5px #ef444433}}
+  @media(max-width:460px){.ma-bubble{flex-wrap:wrap}.ma-bubble-text{flex-basis:100%}.ma-speak{flex:1}}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<div class="ma-panel" id="maPanel" hidden aria-label="Asistentes virtuales de clase">
+  <div class="ma-head"><strong>✨ Tus asistentes de clase</strong><button class="ma-close" id="maClose" type="button" aria-label="Cerrar">✕</button></div>
+  <p class="ma-sub">Tu identidad y tu compañero virtual te acompañan en cada actividad de este navegador.</p>
+  <div class="ma-profile">
+    <img id="maProfileAvatar" src="assets/avatares/01_profesor.png" alt="Tu personaje">
+    <div class="ma-profile-info"><strong id="maProfileName">Explorador 27</strong><small>Tu identidad en Mancia</small></div>
+    <button class="ma-edit" id="maEditToggle" type="button">✏️ Cambiar</button>
+  </div>
+  <div class="ma-editor" id="maEditor" hidden>
+    <input id="maNameInput" maxlength="30" aria-label="Tu nombre" placeholder="Escribe tu nombre">
+    <button id="maSaveName" type="button">Guardar</button>
+    <div class="ma-actions"><button id="maRandomName" type="button">🎲 Generar nombre</button></div>
+  </div>
+  <label class="ma-voice" for="maVoiceSelect"><span>🗣️ Voz</span><select id="maVoiceSelect" aria-label="Seleccionar voz"><option value="">Voz automática en español</option></select></label>
+  <div class="ma-grid">
+    <button class="ma-avatar" type="button" data-ma="0" aria-pressed="false"><img src="assets/avatares/01_profesor.png" alt=""><span>Profesor</span></button>
+    <button class="ma-avatar" type="button" data-ma="1" aria-pressed="false"><img src="assets/avatares/02_profesora.png" alt=""><span>Profesora</span></button>
+    <button class="ma-avatar" type="button" data-ma="2" aria-pressed="false"><img src="assets/avatares/03_estudiante.png" alt=""><span>Compañero</span></button>
+    <button class="ma-avatar" type="button" data-ma="3" aria-pressed="false"><img src="assets/avatares/04_estudiante.png" alt=""><span>Amiga</span></button>
+    <button class="ma-avatar" type="button" data-ma="4" aria-pressed="false"><img src="assets/avatares/05_robot.png" alt=""><span>Robot</span></button>
+  </div>
+  <div class="ma-bubble" role="status" aria-live="polite"><span class="ma-bubble-text" id="maText">¡Hola! Estoy aquí para acompañarte en la actividad.</span><button class="ma-speak" id="maSpeak" type="button">🔊 Escuchar</button><button class="ma-speak" id="maListen" type="button" aria-label="Hablar con el personaje">🎙️ Hablar</button></div><p class="ma-voice-status" id="maVoiceStatus" aria-live="polite">Puedes escucharme o tocar «Hablar» para conversar.</p>
+</div>
+<button class="ma-fab" id="maOpen" type="button" aria-expanded="false" aria-controls="maPanel"><img id="maFabAvatar" src="assets/avatares/01_profesor.png" alt=""><span class="ma-dot"></span> <span id="maFabLabel">Mi personaje</span></button>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+
+  /* ---- Identidad persistente y cinco compañeros virtuales ---- */
+  var maPersonajes = [
+    {n:'Profesor', m:['¡Hola! Estoy aquí para ayudarte. Lee la pregunta con calma.','Piensa en lo que ya sabes y elige tu respuesta.','¡Tú puedes lograrlo! Confía en tu razonamiento.'], pitch:0.92, rate:0.94},
+    {n:'Profesora', m:['Vamos paso a paso. No hay prisa para aprender.','Antes de enviar, revisa tu respuesta.','Cada intento es una oportunidad para aprender.'], pitch:1.08, rate:0.96},
+    {n:'Compañero', m:['¡Vamos juntos! ¿Listo para participar?','Yo empezaría leyendo bien todas las opciones.','¡Anímate a intentarlo!'], pitch:1.13, rate:1.02},
+    {n:'Amiga', m:['¡Muy bien! Gracias por participar.','Sigue así, tu esfuerzo cuenta mucho.','¡Qué buena participación!'], pitch:1.18, rate:1.0},
+    {n:'Robot', m:['Bip-bip. Consejo: identifica las palabras clave de la pregunta.','Si tienes dudas, vuelve a leer y descarta opciones.','¡Error detectado! No pasa nada: inténtalo de nuevo.'], pitch:0.82, rate:1.08}
+  ];
+  function maGet(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+  function maSet(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
+  function maGenerarNombre(){
+    var nombres=['Explorador','Mente brillante','Estrella','Genio creativo','Aventurero','Curioso','Campeón','Inventora','Soñador','Crack'];
+    return nombres[Math.floor(Math.random()*nombres.length)]+' '+(10+Math.floor(Math.random()*90));
+  }
+  var maNombre=maGet('mancia_nombre')||maGenerarNombre();
+  maSet('mancia_nombre',maNombre);
+  var maIndice=parseInt(maGet('mancia_avatar'),10);
+  if(!Number.isFinite(maIndice)||maIndice<0||maIndice>=maPersonajes.length) maIndice=Math.floor(Math.random()*maPersonajes.length);
+  maSet('mancia_avatar',maIndice);
+  var maUltimo='¡Hola, '+maNombre+'! Estoy aquí para acompañarte.';
+  var maTexto=document.getElementById('maText'), maPanel=document.getElementById('maPanel');
+  var maOpen=document.getElementById('maOpen'), maClose=document.getElementById('maClose');
+  var maImg=document.getElementById('maProfileAvatar'), maFabImg=document.getElementById('maFabAvatar');
+  var maProfileName=document.getElementById('maProfileName'), maFabLabel=document.getElementById('maFabLabel');
+  var maNameInput=document.getElementById('maNameInput'), maEditor=document.getElementById('maEditor');
+  var maVoiceSelect=document.getElementById('maVoiceSelect'), maVoiceURI=maGet('mancia_voice');
+  function maPintarIdentidad(){
+    var b=document.querySelector('.ma-avatar[data-ma="'+maIndice+'"]');
+    var src=b&&b.querySelector('img')?b.querySelector('img').getAttribute('src'):'assets/avatares/05_robot.png';
+    if(maImg){maImg.src=src;maImg.alt='Personaje de '+maNombre;}
+    if(maFabImg)maFabImg.src=src;
+    if(maProfileName)maProfileName.textContent=maNombre;
+    if(maFabLabel)maFabLabel.textContent=maNombre;
+    document.querySelectorAll('.ma-avatar').forEach(function(x){x.setAttribute('aria-pressed',Number(x.getAttribute('data-ma'))===maIndice?'true':'false');});
+  }
+  function maVoces(){
+    if(!maVoiceSelect||!window.speechSynthesis)return;
+    var voces=window.speechSynthesis.getVoices()||[];
+    var espanolas=voces.filter(function(v){return /^es([-_]|$)/i.test(v.lang);});
+    var lista=espanolas.length?espanolas:voces;
+    var actual=maVoiceURI;
+    maVoiceSelect.replaceChildren();
+    var auto=document.createElement('option');auto.value='';auto.textContent='Automática ('+(espanolas.length?'español':'del dispositivo')+')';maVoiceSelect.append(auto);
+    lista.forEach(function(v){var o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' · '+v.lang;maVoiceSelect.append(o);});
+    maVoiceSelect.value=actual;
+    if(actual&&!lista.some(function(v){return v.voiceURI===actual;})){maVoiceURI='';maSet('mancia_voice','');maVoiceSelect.value='';}
+  }
+  function maHablar(m){
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(m), persona=maPersonajes[maIndice];
+    u.lang='es-HN';u.rate=persona.rate;u.pitch=persona.pitch;
+    var voces=window.speechSynthesis.getVoices()||[];
+    var elegida=maVoiceURI?voces.find(function(v){return v.voiceURI===maVoiceURI;}):voces.find(function(v){return /^es([-_]|$)/i.test(v.lang);});
+    if(elegida){u.voice=elegida;u.lang=elegida.lang;}
+    u.onstart=function(){if(maImg)maImg.classList.add('ma-talking');};
+    u.onend=u.onerror=function(){if(maImg)maImg.classList.remove('ma-talking');};
+    window.speechSynthesis.speak(u);
+  }
+  function maMensaje(m,idx,hablar){
+    maUltimo=m;if(maTexto)maTexto.textContent=m;
+    if(idx!==null&&idx!==undefined&&idx>=0)maIndice=idx;
+    maPintarIdentidad();
+    if(maImg){maImg.classList.remove('ma-react');void maImg.offsetWidth;maImg.classList.add('ma-react');}
+    if(hablar)maHablar(m);
+  }
+  function maReaccion(tipo){
+    var p=maPersonajes[maIndice], pool=tipo==='ok'
+      ? ['¡Excelente, '+maNombre+'! Tu participación quedó registrada.','¡Muy bien, '+maNombre+'! Sigue aprendiendo.','¡Buen trabajo! Cada paso cuenta.']
+      : ['No te preocupes, '+maNombre+'. Equivocarse también ayuda a aprender.','¡Ánimo! Respira y vuelve a intentarlo.','Revisemos la pregunta juntos. ¡Tú puedes!'];
+    maMensaje(p.n+': '+pool[Math.floor(Math.random()*pool.length)],maIndice,true);
+  }
+  (function maInit(){
+    if(!maPanel||!maOpen)return;
+    maOpen.addEventListener('click',function(){maPanel.hidden=!maPanel.hidden;maOpen.setAttribute('aria-expanded',String(!maPanel.hidden));});
+    maClose.addEventListener('click',function(){maPanel.hidden=true;maOpen.setAttribute('aria-expanded','false');});
+    document.querySelectorAll('.ma-avatar').forEach(function(b){
+      b.addEventListener('click',function(){
+        maIndice=Number(b.getAttribute('data-ma'));maSet('mancia_avatar',maIndice);maPintarIdentidad();
+        var p=maPersonajes[maIndice];maMensaje(p.n+': '+p.m[Math.floor(Math.random()*p.m.length)],maIndice,true);
+      });
+    });
+    var speak=document.getElementById('maSpeak');
+    if(speak)speak.addEventListener('click',function(){maHablar(maUltimo);});
+    var listen=document.getElementById('maListen'), voiceStatus=document.getElementById('maVoiceStatus');
+    var Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var recognition=null, escuchando=false;
+    function maResponderVoz(frase){
+      var q=(frase||'').toLocaleLowerCase('es').trim(), respuesta='';
+      if(/\b(hola|buenos días|buenas tardes|buenas noches|hey)\b/.test(q)){
+        respuesta='¡Hola, '+maNombre+'! Me alegra que estés aquí. ¿Qué vamos a aprender hoy?';
+      }else if(/\b(quién eres|quien eres|cómo te llamas|como te llamas)\b/.test(q)){
+        respuesta='Soy '+maPersonajes[maIndice].n+', tu compañero virtual de Mancia. Estoy aquí para ayudarte a aprender.';
+      }else if(/\b(ayuda|no entiendo|no comprendo|explícame|explicame)\b/.test(q)){
+        respuesta='¡Claro que sí, '+maNombre+'! Lee otra vez la pregunta, identifica las palabras importantes y revisa las opciones una por una. Si sigues con dudas, pregunta a tu docente.';
+      }else if(/\b(gracias|muchas gracias)\b/.test(q)){
+        respuesta='¡Con mucho gusto, '+maNombre+'! Aprender es mejor cuando lo hacemos juntos.';
+      }else if(/\b(repite|repetir|otra vez)\b/.test(q)){
+        respuesta='Por supuesto. '+maUltimo;
+      }else if(/\b(adiós|adios|hasta luego|chao)\b/.test(q)){
+        respuesta='¡Hasta pronto, '+maNombre+'! Sigue aprendiendo y nos vemos en la próxima actividad.';
+      }else if(/\b(bien|correcto|lo logré|lo logre|listo)\b/.test(q)){
+        respuesta='¡Excelente, '+maNombre+'! Me encanta tu entusiasmo. Sigue participando.';
+      }else{
+        respuesta='Te escuché decir: '+frase+'. ¡Gracias por compartirlo, '+maNombre+'! Puedo saludarte, darte consejos y ayudarte a repasar. También puedes contarme qué parte de la actividad te cuesta.';
+      }
+      maMensaje(maPersonajes[maIndice].n+': '+respuesta,maIndice,true);
+    }
+    if(listen){
+      if(!Recognition){listen.title='El reconocimiento de voz no está disponible en este navegador';listen.addEventListener('click',function(){if(voiceStatus)voiceStatus.textContent='Tu navegador no permite reconocer voz. Puedes escribir o usar el botón «Escuchar».';});}
+      else{
+        recognition=new Recognition();recognition.lang='es-HN';recognition.interimResults=false;recognition.maxAlternatives=1;
+        recognition.onstart=function(){escuchando=true;listen.setAttribute('aria-pressed','true');listen.textContent='⏹️ Escuchando';if(voiceStatus)voiceStatus.textContent='Te escucho… habla ahora.';};
+        recognition.onresult=function(ev){var frase=ev.results&&ev.results[0]&&ev.results[0][0]?ev.results[0][0].transcript:'';if(frase){if(voiceStatus)voiceStatus.textContent='Dijiste: «'+frase+'»';maResponderVoz(frase);}};
+        recognition.onerror=function(ev){if(voiceStatus)voiceStatus.textContent=ev.error==='not-allowed'?'Permite el acceso al micrófono en tu navegador para conversar.':'No pude escuchar bien. Inténtalo de nuevo.';};
+        recognition.onend=function(){escuchando=false;listen.setAttribute('aria-pressed','false');listen.textContent='🎙️ Hablar';};
+        listen.addEventListener('click',function(){try{if(escuchando)recognition.stop();else recognition.start();}catch(e){if(voiceStatus)voiceStatus.textContent='Espera un momento y vuelve a intentarlo.';}});
+      }
+    }
+    var edit=document.getElementById('maEditToggle');
+    if(edit)edit.addEventListener('click',function(){maEditor.hidden=!maEditor.hidden;if(!maEditor.hidden){maNameInput.value=maNombre;maNameInput.focus();}});
+    var save=document.getElementById('maSaveName');
+    if(save)save.addEventListener('click',function(){
+      var v=(maNameInput.value||'').trim().slice(0,30);
+      if(!v){maNameInput.focus();maNameInput.setCustomValidity('Escribe un nombre o genera uno automáticamente.');maNameInput.reportValidity();return;}
+      maNameInput.setCustomValidity('');maNombre=v;maSet('mancia_nombre',maNombre);maPintarIdentidad();maEditor.hidden=true;
+      maMensaje('¡Mucho gusto, '+maNombre+'! Así te llamaré durante las actividades.',maIndice,true);
+    });
+    var random=document.getElementById('maRandomName');
+    if(random)random.addEventListener('click',function(){maNameInput.value=maGenerarNombre();maNameInput.setCustomValidity('');});
+    if(maVoiceSelect){maVoiceSelect.addEventListener('change',function(){maVoiceURI=maVoiceSelect.value;maSet('mancia_voice',maVoiceURI);});maVoces();}
+    if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=maVoces;
+    maPintarIdentidad();
+  })();
+
+  var params = new URLSearchParams(location.search);
+  var codigo = (params.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+
+  /* ---- Identidad del dispositivo y token de moderador (solo en este navegador) ---- */
+  function guardado(k, v) { try { if (v == null) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) {} return ''; }
+  var quien = guardado('quien') || (function () { var q = Math.random().toString(36).slice(2, 12); guardado('quien', q); return q; })();
+  var hash = /^#h=(\w+)$/.exec(location.hash);
+  if (codigo && hash) { guardado('tok_' + codigo, hash[1]); history.replaceState(null, '', location.pathname + '?c=' + codigo); }
+  var token = codigo ? guardado('tok_' + codigo) : '';
+
+  var TIPOS = {
+    encuesta: { n: 'Votación en vivo', d: 'El grupo elige una opción y ves los resultados al instante.', ph: '¿Qué tema repasamos primero?' },
+    preguntas: { n: 'Preguntas del grupo', d: 'Envían preguntas y apoyan las que más les interesan.', ph: 'Dudas sobre la clase de hoy' },
+    nube: { n: 'Nube de palabras', d: 'Cada quien escribe palabras y las más repetidas crecen.', ph: 'Una palabra que describa el tema' },
+    quiz: { n: 'Mini quiz', d: 'Una pregunta con respuesta correcta y puntaje por rapidez.', ph: '¿Cuál es la complejidad de buscar en un arreglo ordenado?' }
+  };
+
+  function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function post(accion, datos) {
+    return fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ accion: accion }, datos)) }).then(function (r) { return r.json(); });
+  }
+  function copiar(t, btn) {
+    var ok = function () { var o = btn.textContent; btn.textContent = '¡Copiado!'; setTimeout(function () { btn.textContent = o; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { prompt('Copia el enlace:', t); });
+    else prompt('Copia el enlace:', t);
+  }
+  function enlaceGrupo() { return location.origin + location.pathname + '?c=' + codigo; }
+
+  /* =================== INICIO: crear o unirse =================== */
+  function inicio() {
+    document.title = 'Actividades para la clase';
+    var tipo = 'encuesta';
+    var box = h('div', 'box'), unir = h('div', 'box');
+    box.append(h('h1', null, 'Actividades para la clase'),
+      h('p', 'mut', 'Crea una actividad, comparte el código o el QR y mira las respuestas del grupo en vivo. No hace falta registro.'));
+    var tipos = h('div', 'tipos'), btns = {};
+    Object.keys(TIPOS).forEach(function (k) {
+      var b = h('button', 'tipo', TIPOS[k].n); b.type = 'button';
+      b.append(h('small', null, TIPOS[k].d));
+      b.onclick = function () { tipo = k; ajustar(); };
+      btns[k] = b; tipos.append(b);
+    });
+    var lt = h('label', null, 'Pregunta o título'), it = h('input'); it.maxLength = 200;
+    var lo = h('label', null, 'Opciones (una por línea, de 2 a 6)'), io = h('textarea'); io.rows = 4;
+    var lc = h('label', null, 'Respuesta correcta'), ic = h('select');
+    io.oninput = function () {
+      var ops = io.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 6), v = ic.value;
+      ic.replaceChildren();
+      ops.forEach(function (o, i) { var op = h('option', null, o); op.value = i; ic.append(op); });
+      ic.value = v;
+    };
+    var err = h('p', 'msg'), crear = h('button', 'pri', 'Crear actividad'); crear.type = 'button';
+    function ajustar() {
+      Object.keys(btns).forEach(function (k) { btns[k].classList.toggle('on', k === tipo); });
+      var conOps = tipo === 'encuesta' || tipo === 'quiz';
+      lo.classList.toggle('hide', !conOps); io.classList.toggle('hide', !conOps);
+      lc.classList.toggle('hide', tipo !== 'quiz'); ic.classList.toggle('hide', tipo !== 'quiz');
+      it.placeholder = TIPOS[tipo].ph;
+    }
+    crear.onclick = function () {
+      err.textContent = ''; crear.disabled = true;
+      post('clase_crear', { tipo: tipo, titulo: it.value, opciones: io.value.split('\n'), correcta: ic.value })
+        .then(function (r) {
+          if (!r.ok) { err.textContent = r.error || 'No se pudo crear.'; maReaccion('error'); return; }
+          maMensaje('¡Actividad creada! Comparte el código con tu grupo y comiencen a participar.', 0, false);
+          location.href = location.pathname + '?c=' + r.codigo + '#h=' + r.token;
+        }).catch(function () { err.textContent = 'Error de conexión.'; }).then(function () { crear.disabled = false; });
+    };
+    box.append(tipos, lt, it, lo, io, lc, ic, err, crear);
+    ajustar();
+
+    unir.append(h('h2', null, 'Unirme con un código'));
+    var ij = h('input'); ij.placeholder = 'Código de 5 letras'; ij.maxLength = 8; ij.style.textTransform = 'uppercase';
+    var bj = h('button', 'pri', 'Entrar'); bj.type = 'button'; bj.style.marginTop = '10px';
+    bj.onclick = function () { var c = ij.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c) location.href = location.pathname + '?c=' + c; };
+    ij.onkeydown = function (e) { if (e.key === 'Enter') bj.onclick(); };
+    unir.append(ij, bj);
+    var pie = h('p', 'mut'); pie.append(document.createTextNode('Las actividades se borran solas a las 24 horas. '));
+    var back = h('a', null, 'Volver al inicio'); back.href = './'; pie.append(back);
+    app.replaceChildren(box, unir, pie);
+  }
+
+  /* =================== SESIÓN =================== */
+  var estadoPrevio = '', participa = h('div'), resultados = h('div'), titulo, chip, meta, ctrl, yaRespondio;
+
+  function nubeHtml(pal) {
+    var cont = h('div', 'nube'), max = pal.length ? pal[0][1] : 1;
+    if (!pal.length) cont.append(h('p', 'mut', 'Aún no hay palabras.'));
+    pal.forEach(function (p) {
+      var s = h('span', null, p[0]); s.title = p[1] + (p[1] === 1 ? ' vez' : ' veces');
+      s.style.fontSize = (15 + 30 * p[1] / max).toFixed(0) + 'px'; s.style.fontWeight = p[1] > 1 ? '700' : '500';
+      var hue = 0; for (var i = 0; i < p[0].length; i++) hue = (hue * 31 + p[0].charCodeAt(i)) % 360;
+      s.style.color = 'hsl(' + hue + ',55%,45%)'; cont.append(s);
+    });
+    return cont;
+  }
+  function barras(st) {
+    var c = st.clase, tot = st.cuentas.reduce(function (a, b) { return a + b; }, 0), w = h('div');
+    c.opciones.forEach(function (o, i) {
+      var pct = tot ? Math.round(100 * st.cuentas[i] / tot) : 0;
+      var b = h('div', 'bar' + (st.correcta === i ? ' ok' : '')), fill = h('i'), s = h('span');
+      fill.style.width = pct + '%';
+      s.append(h('span', null, (st.correcta === i ? '✓ ' : '') + o), h('span', null, st.cuentas[i] + ' · ' + pct + '%'));
+      b.append(fill, s); w.append(b);
+    });
+    return w;
+  }
+  function listaPreguntas(st) {
+    var w = h('div');
+    if (!st.preguntas.length) w.append(h('p', 'mut', 'Aún no hay preguntas.'));
+    st.preguntas.forEach(function (p) {
+      var f = h('div', 'preg'), t = h('div'); t.append(h('b', null, p.texto));
+      if (p.nombre) t.append(h('div', 'mut', p.nombre));
+      var acc = h('div', 'row'); acc.style.margin = '0'; acc.style.flex = 'none';
+      var lk = h('button', null, '👍 ' + p.likes); lk.type = 'button'; lk.disabled = st.clase.estado !== 'abierta';
+      lk.onclick = function () { lk.disabled = true; post('clase_responder', { codigo: codigo, quien: quien, like: p.id }).then(refrescar); };
+      acc.append(lk);
+      if (token) { var oc = h('button', 'del', 'Ocultar'); oc.type = 'button'; oc.onclick = function () { post('clase_control', { codigo: codigo, token: token, op: 'ocultar', id: p.id }).then(refrescar); }; acc.append(oc); }
+      f.append(t, acc); w.append(f);
+    });
+    return w;
+  }
+
+  function pintarParticipacion(st) {
+    var c = st.clase, w = h('div');
+    if (c.estado !== 'abierta') { participa.replaceChildren(); participa.className = 'hide'; return; }
+    participa.className = 'box';
+    var err = h('p', 'msg');
+    function enviar(valor, nombre, btn, despues) {
+      err.textContent = ''; if (btn) btn.disabled = true;
+      post('clase_responder', { codigo: codigo, quien: quien, valor: valor, nombre: (nombre || maNombre) }).then(function (r) {
+        if (!r.ok) { err.textContent = r.error || 'No se pudo enviar.'; maReaccion('error'); if (btn) btn.disabled = false; return; }
+        maReaccion('ok');
+        if (despues) despues(); refrescar();
+      }).catch(function () { err.textContent = 'Error de conexión.'; if (btn) btn.disabled = false; });
+    }
+    if (c.tipo === 'encuesta' || c.tipo === 'quiz') {
+      if (guardado('ya_' + codigo + '_' + c.creada)) { participa.replaceChildren(h('p', null, '✓ Respuesta enviada. ¡Gracias por participar!')); return; }
+      var nom = maNombre;
+      w.append(h('h2', null, 'Elige tu respuesta'));
+      var identidad = h('p','mut','Participas como '+maNombre+'. Puedes cambiar tu nombre o personaje desde el botón «Mi personaje».');
+      w.append(identidad);
+      c.opciones.forEach(function (o, i) {
+        var b = h('button', 'opt', o); b.type = 'button';
+        b.onclick = function () {
+          enviar(i, nom, b, function () { guardado('ya_' + codigo + '_' + c.creada, '1'); estadoPrevio = ''; });
+        };
+        w.append(b);
+      });
+    } else {
+      var inp = h('input'); inp.maxLength = c.tipo === 'nube' ? 30 : 200;
+      inp.placeholder = c.tipo === 'nube' ? 'Escribe una palabra (hasta 3)' : 'Escribe tu pregunta (hasta 3)';
+      var nm = h('input'); nm.placeholder = 'Tu nombre (opcional)'; nm.maxLength = 30; nm.style.marginTop = '8px';
+      var bt = h('button', 'pri', 'Enviar'); bt.type = 'button'; bt.style.marginTop = '10px';
+      bt.onclick = function () { if (inp.value.trim()) enviar(inp.value, (nm.value || maNombre), bt, function () { inp.value = ''; bt.disabled = false; }); };
+      inp.onkeydown = function (e) { if (e.key === 'Enter') bt.onclick(); };
+      w.append(h('h2', null, 'Tu participación'), inp);
+      if (c.tipo === 'preguntas') w.append(nm);
+      w.append(bt);
+    }
+    w.append(err); participa.replaceChildren(w);
+  }
+
+  function pintar(st) {
+    var c = st.clase;
+    titulo.textContent = c.titulo; chip.textContent = c.estado === 'abierta' ? 'Abierta' : 'Cerrada';
+    chip.className = 'chip' + (c.estado === 'abierta' ? '' : ' off');
+    meta.textContent = TIPOS[c.tipo].n + ' · ' + st.participantes + (st.participantes === 1 ? ' participante' : ' participantes');
+    document.title = c.titulo;
+    var clave = c.estado + '|' + c.tipo + '|' + (c.creada || '');
+    if (clave !== estadoPrevio) { estadoPrevio = clave; pintarParticipacion(st); }
+    var r = h('div'); r.append(h('h2', null, 'Resultados en vivo'));
+    if (c.tipo === 'encuesta' || c.tipo === 'quiz') r.append(barras(st));
+    else if (c.tipo === 'nube') r.append(nubeHtml(st.palabras));
+    else r.append(listaPreguntas(st));
+    if (c.tipo === 'quiz') {
+      if (st.ranking) {
+        r.append(h('h2', null, 'Ranking')); r.firstChild.style.marginTop = '0';
+        if (!st.ranking.length) r.append(h('p', 'mut', 'Nadie acertó.'));
+        st.ranking.forEach(function (x, i) { var f = h('div', 'preg'); f.append(h('b', null, (i + 1) + '. ' + x.nombre), h('span', null, x.pts + ' pts')); r.append(f); });
+      } else r.append(h('p', 'mut', 'La respuesta correcta y el ranking se muestran cuando el moderador cierre el quiz.'));
+    }
+    resultados.className = 'box'; resultados.replaceChildren(r);
+    if (ctrl) pintarControles(c);
+  }
+
+  function pintarControles(c) {
+    ctrl.replaceChildren();
+    var cb = h('button', c.estado === 'abierta' ? '' : 'pri', c.estado === 'abierta' ? 'Cerrar actividad' : 'Reabrir'); cb.type = 'button';
+    cb.onclick = function () { post('clase_control', { codigo: codigo, token: token, op: c.estado === 'abierta' ? 'cerrar' : 'abrir' }).then(refrescar); };
+    var rb = h('button', 'del', 'Reiniciar'); rb.type = 'button';
+    rb.onclick = function () { if (confirm('¿Borrar todas las respuestas y empezar de nuevo?')) post('clase_control', { codigo: codigo, token: token, op: 'reiniciar' }).then(function () { estadoPrevio = ''; refrescar(); }); };
+    var mb = h('button', null, 'Copiar enlace de moderador'); mb.type = 'button';
+    mb.onclick = function () { copiar(enlaceGrupo() + '#h=' + token, mb); };
+    ctrl.append(cb, rb, mb);
+  }
+
+  function refrescar() {
+    return fetch(CONFIG.API_URL + '?clase=' + encodeURIComponent(codigo)).then(function (r) { return r.json(); }).then(function (st) {
+      if (!st.ok || !st.clase) { noExiste(); return; }
+      pintar(st);
+    }).catch(function () { meta.textContent = 'Sin conexión… reintentando'; });
+  }
+  function noExiste() {
+    clearInterval(timer);
+    var b = h('div', 'box'); b.append(h('h1', null, 'Actividad no encontrada'),
+      h('p', 'mut', 'El código no existe o la actividad ya expiró (duran 24 horas).'));
+    var a = h('a', 'btn pri', 'Crear una nueva'); a.href = location.pathname; b.append(a);
+    app.replaceChildren(b);
+  }
+
+  var timer;
+  function sesion() {
+    var cab = h('div', 'box'); titulo = h('h1', null, 'Cargando…'); chip = h('span', 'chip'); meta = h('p', 'mut', '');
+    var top = h('div', 'row'); top.style.marginTop = '0'; top.append(chip, meta); cab.append(titulo, top);
+    // Código y QR para que el grupo entre
+    var un = h('div', 'box');
+    un.append(h('p', 'mut', 'Para participar entra a esta página e ingresa el código, o escanea el QR:'), h('div', 'code', codigo));
+    var fila = h('div', 'row'), bc = h('button', null, 'Copiar enlace'); bc.type = 'button'; bc.onclick = function () { copiar(enlaceGrupo(), bc); };
+    var bq = h('button', null, 'Mostrar QR'); bq.type = 'button';
+    var qr = h('div', 'qr hide');
+    bq.onclick = function () {
+      var vis = qr.classList.toggle('hide'); bq.textContent = vis ? 'Mostrar QR' : 'Ocultar QR';
+      if (vis || qr.firstChild) return;
+      var pintarQR = function () { var q = qrcode(0, 'M'); q.addData(enlaceGrupo()); q.make(); var im = h('img'); im.alt = 'QR de la actividad'; im.src = q.createDataURL(6, 2); qr.replaceChildren(im); };
+      if (window.qrcode) return pintarQR();
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+      s.onload = pintarQR; s.onerror = function () { qr.textContent = 'No se pudo cargar el QR.'; };
+      document.head.append(s);
+    };
+    fila.append(bc, bq); un.append(fila, qr);
+    ctrl = token ? h('div', 'row') : null;
+    var cm = h('div', 'box'); cm.append(h('h2', null, 'Controles del moderador'));
+    if (ctrl) cm.append(ctrl);
+    var pie = h('p', 'mut'); var a = h('a', null, 'Crear otra actividad'); a.href = location.pathname; pie.append(a);
+    app.replaceChildren.apply(app, [cab].concat(token ? [un, cm] : [], [participa, resultados, pie]));
+    refrescar();
+    timer = setInterval(function () { if (!document.hidden) refrescar(); }, 3000);
+  }
+
+  if (codigo) sesion(); else inicio();
+})();
+</script>
+</body>
+</html>

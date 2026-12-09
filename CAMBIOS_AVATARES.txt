@@ -1,0 +1,11 @@
+MANCIA — PROYECTO CON ASISTENTES INTERACTIVOS
+
+Se conserva la estructura y lógica original del proyecto.
+Cambios:
+- Se añadió un panel de cinco asistentes flotantes en clase.html.
+- Avatares PNG individuales en assets/avatares/.
+- Animación CSS suave y selección por clic.
+- Mensajes de apoyo y voz opcional mediante SpeechSynthesis del navegador.
+- Reacciones genéricas al enviar respuestas o si falla el envío.
+- No se modificó Code.gs, config.js, index.html, admin.html ni imagenes.html.
+- No se añadió IA conversacional real ni se altera el sistema de datos/API.

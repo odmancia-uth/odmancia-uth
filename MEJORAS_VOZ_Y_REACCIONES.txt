@@ -1,0 +1,18 @@
+MANCIA - MEJORAS DE AVATARES, VOZ Y CONVERSACION
+
+Incluye:
+- Nombre dinamico y editable del estudiante, guardado en el navegador.
+- Seleccion persistente de uno de los cinco avatares incluidos.
+- Selector de voz disponible en el dispositivo.
+- Reacciones habladas al enviar respuestas correctamente o cuando ocurre un error.
+- Animacion del avatar al hablar y al reaccionar.
+- Boton para escuchar el ultimo mensaje.
+- Boton para hablar con el personaje mediante reconocimiento de voz del navegador.
+- Respuestas conversacionales basicas en español para saludos, ayuda, agradecimientos, repeticion y despedidas.
+
+Importante:
+- El reconocimiento de voz depende del soporte del navegador y del permiso del microfono.
+- Para usar el microfono, abre el sitio mediante HTTPS (GitHub Pages funciona con HTTPS) o localhost.
+- Las voces disponibles dependen del sistema operativo y del navegador del estudiante.
+- La conversacion actual es local y basada en frases/intenciones; no es un asistente conectado a un modelo de IA ni comprende cualquier pregunta libre.
+- Nombre, avatar y voz se guardan en localStorage de ese navegador/dispositivo. No se sincronizan entre dispositivos ni cuentas.

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b2a41">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Entrega académica — Oscar David Mancia Rivera · UTH">
+<meta property="og:description" content="Abre este enlace para ver el material de la entrega.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+<title>Entrega académica</title>
+<style>
+  /* Paleta: tinta (#1b2a41), papel (#eef1f4), verde azulado (#0f766e), ámbar para "en proceso" */
+  :root{
+    --bg:#eef1f4; --card:#ffffff; --ink:#1b2a41; --mut:#5a6577; --line:#dde2e9;
+    --ac:#0f766e; --acx:#0b5d57; --ok:#0f6b4a; --okbg:#e3f4ec; --wa:#7a5200; --wabg:#fff3d6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#0e1522; --card:#162033; --ink:#eaf0f8; --mut:#98a6bb; --line:#26334a;
+           --ac:#2fb5a8; --acx:#52cbbf; --ok:#6fd9a8; --okbg:#10352a; --wa:#f1c46a; --wabg:#3a2c0f; }
+  }
+  :root[data-theme="dark"]{ --bg:#0e1522; --card:#162033; --ink:#eaf0f8; --mut:#98a6bb; --line:#26334a;
+    --ac:#2fb5a8; --acx:#52cbbf; --ok:#6fd9a8; --okbg:#10352a; --wa:#f1c46a; --wabg:#3a2c0f; }
+  [hidden]{display:none!important}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;
+       background:var(--bg);color:var(--ink);
+       font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  #app{width:100%;max-width:480px}
+
+  /* Indicador de carga mínimo */
+  .center{text-align:center;color:var(--mut)}
+  .spin{width:30px;height:30px;margin:0 auto 12px;border:3px solid var(--line);border-top-color:var(--ac);
+        border-radius:50%;animation:giro .8s linear infinite}
+  @keyframes giro{to{transform:rotate(360deg)}}
+
+  /* Tarjeta puente */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;border-top:4px solid var(--ac);padding:32px 28px 28px;text-align:center}
+  .avatar{width:116px;height:116px;border-radius:50%;margin:0 auto 18px;display:block;object-fit:cover;
+          border:3px solid var(--card);outline:2px solid var(--ac);background:var(--line)}
+  .avatar.ini{display:grid;place-items:center;font:600 38px/1 Georgia,"Times New Roman",serif;color:var(--card);background:var(--ink)}
+  h1{margin:0;font:600 1.5rem/1.25 Georgia,"Times New Roman",serif;letter-spacing:.2px}
+  .carrera{margin:6px 0 0;color:var(--ink);font-weight:500}
+  .uni{margin:2px 0 0;color:var(--mut);font-size:.93rem}
+  .sep{border:0;border-top:1px solid var(--line);margin:24px 0}
+  .asig{margin:0;color:var(--mut);font-size:.93rem}
+  .titulo{margin:4px 0 16px;font-size:1.15rem;font-weight:650}
+  .badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+  .badge.ok{background:var(--okbg);color:var(--ok)}
+  .badge.wait{background:var(--wabg);color:var(--wa)}
+  .msg{margin:12px 0 20px;color:var(--mut);font-size:.95rem}
+  .aviso{margin:14px 0 4px;padding:14px 16px;border-radius:12px;background:var(--wabg);color:var(--wa);font-size:.95rem;text-align:left}
+  .aviso strong{display:block;margin-bottom:2px}
+  .fecha{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;padding:10px 14px;
+         border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:.95rem}
+  .fecha svg{flex:none;color:var(--ac)}
+  .fecha b{font-weight:650}
+  .fecha span{text-align:center}
+  .cuenta{display:block;margin-top:2px;font-size:.85rem;color:var(--ac);font-weight:600;font-variant-numeric:tabular-nums}
+  .cuenta:empty{display:none}
+  .tema{position:fixed;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+        background:var(--card);color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer}
+  .tema:focus-visible,.mini:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+  .btn.sec{margin-top:10px;background:transparent;color:var(--ac);border:1px solid var(--ac)}
+  .btn.sec:hover{background:var(--bg)}
+  .visor{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+  .visor iframe{display:block;width:100%;aspect-ratio:4/3;border:0;background:#000}
+  .visor .barra{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;font-size:.85rem;color:var(--mut)}
+  .asig.mas{margin-top:22px;text-align:left;font-weight:600}
+  .recursos{margin:6px 0 0;padding:0;list-style:none;text-align:left}
+  .recursos li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .recursos .n{font-weight:600;overflow-wrap:anywhere}
+  .acc{display:flex;gap:6px;flex:none}
+  .mini{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+        font-family:inherit;font-weight:600;font-size:.85rem;text-decoration:none;cursor:pointer}
+  .mini:hover{border-color:var(--ac);color:var(--ac)}
+  .herr{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+  .qr{display:inline-block;margin-top:14px;padding:10px;background:#fff;border-radius:12px}
+  .qr svg{display:block;width:180px;height:180px}
+  .btn{display:block;width:100%;padding:14px 18px;border-radius:12px;border:0;background:var(--ac);color:#fff;
+       font-family:inherit;font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--acx)}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .btn[aria-disabled="true"]{background:var(--line);color:var(--mut);cursor:not-allowed;pointer-events:none}
+  .pie{margin:18px 0 0;color:var(--mut);font-size:.82rem}
+  .pie a{color:var(--ac)}
+  .alt h2{margin:0 0 8px;font:600 1.3rem/1.3 Georgia,serif}
+  .alt p{margin:0 0 18px;color:var(--mut)}
+  @media (prefers-reduced-motion: reduce){.spin{animation-duration:2.4s}}
+
+  /* =================== MEJORA VISUAL: profundidad, movimiento y 3D =================== */
+  @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+  body{overflow-x:hidden}
+
+  /* Fondo: aurora suave + suelo en perspectiva */
+  body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;filter:blur(30px);
+    background:radial-gradient(38% 32% at 18% 22%,rgba(15,118,110,.28),transparent 70%),
+               radial-gradient(34% 30% at 82% 18%,rgba(99,102,241,.22),transparent 70%),
+               radial-gradient(40% 34% at 70% 85%,rgba(245,158,11,.15),transparent 70%);
+    transform:translate3d(calc(var(--px,0)*-16px),calc(var(--py,0)*-16px),0)}
+  :root[data-theme="dark"] body::before{background:radial-gradient(38% 32% at 18% 22%,rgba(47,181,168,.30),transparent 70%),
+               radial-gradient(34% 30% at 82% 18%,rgba(99,102,241,.30),transparent 70%),
+               radial-gradient(40% 34% at 70% 85%,rgba(245,158,11,.14),transparent 70%)}
+  body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:-8vh;height:55vh;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(rgba(15,118,110,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(15,118,110,.16) 1px,transparent 1px);
+    background-size:56px 56px;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;
+    -webkit-mask-image:linear-gradient(to top,#000 5%,transparent 85%);mask-image:linear-gradient(to top,#000 5%,transparent 85%)}
+  :root[data-theme="dark"] body::after{background-image:linear-gradient(rgba(47,181,168,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(47,181,168,.22) 1px,transparent 1px)}
+
+  /* Esferas decorativas con parallax */
+  .orbe{position:fixed;z-index:-1;border-radius:50%;pointer-events:none;opacity:.5;
+    background:radial-gradient(circle at 30% 28%,#fff 0,rgba(255,255,255,.0) 8%),radial-gradient(circle at 32% 30%,#7fe3d9,var(--ac) 48%,#0b3d3a 100%);
+    box-shadow:0 30px 50px -20px rgba(15,118,110,.55)}
+  .orbe.o1{width:150px;height:150px;left:6vw;top:14vh;transform:translate3d(calc(var(--px,0)*-24px),calc(var(--py,0)*-24px),0)}
+  .orbe.o2{width:96px;height:96px;right:8vw;bottom:18vh;transform:translate3d(calc(var(--px,0)*32px),calc(var(--py,0)*32px),0)}
+  :root[data-theme="dark"] .orbe{opacity:.38}
+  @media (max-width:620px){.orbe.o1{width:90px;height:90px;left:-24px;top:7vh}.orbe.o2{width:64px;height:64px;right:-12px;bottom:9vh}}
+
+  /* Tarjeta con volumen, brillo y capas en profundidad */
+  #app{perspective:none}
+  .card{position:relative;border-radius:20px;border-top:1px solid var(--line);transform-style:preserve-3d;
+    transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 36px 60px -30px rgba(15,23,42,.5),0 12px 22px -16px rgba(15,23,42,.3)}
+  :root[data-theme="dark"] .card{box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 36px 70px -30px rgba(0,0,0,.85),0 12px 22px -16px rgba(0,0,0,.6)}
+  .card::before{content:"";position:absolute;left:0;right:0;top:-1px;height:4px;border-radius:20px 20px 0 0;
+    background:linear-gradient(90deg,var(--ac),#6366f1,#f59e0b,var(--ac));background-size:200% 100%}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--go,0);transition:opacity .3s;
+    background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.35),transparent 45%)}
+  :root[data-theme="dark"] .card::after{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(120,220,210,.16),transparent 45%)}
+  .card{padding-top:42px}
+  .card>.avwrap{transform:translateZ(30px)} .card>h1{transform:translateZ(24px)}
+  .card>.btn,.card>.fecha,.card>.fila{transform:translateZ(18px)}
+
+  /* Avatar: anillo de color que gira */
+  .avwrap{width:128px;height:128px;margin:0 auto 18px;padding:4px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(from var(--ang),var(--ac),#6366f1,#f59e0b,var(--ac));box-shadow:0 16px 30px -12px rgba(15,118,110,.55)}
+  .avwrap .avatar{width:100%;height:100%;margin:0;outline:none;border:4px solid var(--card)}
+
+  .card h1{background:linear-gradient(100deg,var(--ink) 60%,var(--ac));-webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent}
+
+  /* Botón principal con degradado, brillo y relieve */
+  .btn{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ac),var(--acx));
+    box-shadow:0 10px 20px -10px var(--ac);transition:translate .15s,box-shadow .2s,background .15s}
+  .btn:hover{translate:0 -2px;box-shadow:0 16px 26px -12px var(--ac)} .btn:active{translate:0 1px}
+  .btn::after{content:"";position:absolute;inset:0;pointer-events:none;translate:-120% 0;
+    background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%)}
+  .btn.sec{background:transparent;box-shadow:none} .btn.sec::after,.btn[aria-disabled="true"]::after{display:none}
+  .btn[aria-disabled="true"]{box-shadow:none;background:var(--line)}
+  .mini{transition:translate .15s,border-color .15s,color .15s} .mini:hover{translate:0 -2px}
+
+  /* Insignias con punto que late */
+  .badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px}
+  .spin{border:0;background:conic-gradient(from 0deg,transparent 15%,var(--ac));
+    -webkit-mask:radial-gradient(circle,transparent 54%,#000 57%);mask:radial-gradient(circle,transparent 54%,#000 57%)}
+
+  /* Botón de tema y cambio suave entre claro/oscuro */
+  .tema{transition:transform .35s,box-shadow .2s;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)} .tema:hover{transform:rotate(28deg) scale(1.08)}
+  html.cambia *,html.cambia *::before,html.cambia *::after{transition:background-color .45s,color .45s,border-color .45s!important}
+
+  /* Animaciones (se desactivan si el dispositivo pide menos movimiento) */
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes entra{from{opacity:0;transform:perspective(900px) rotateX(16deg) translateY(36px) scale(.95)}}
+    @keyframes sube{from{opacity:0;translate:0 16px}}
+    @keyframes ang{to{--ang:360deg}}
+    @keyframes flota{0%,100%{translate:0 0}50%{translate:0 -16px}}
+    @keyframes flotita{0%,100%{translate:0 0}50%{translate:0 -5px}}
+    @keyframes deriva{from{translate:0 0;scale:1}to{translate:3% 4%;scale:1.12}}
+    @keyframes barra{to{background-position:200% 0}}
+    @keyframes brillo{0%,62%{translate:-120% 0}100%{translate:120% 0}}
+    @keyframes late{0%{box-shadow:0 0 0 0 currentColor}70%,100%{box-shadow:0 0 0 7px transparent}}
+    @keyframes suelo{to{background-position:0 56px,0 56px}}
+    body::before{animation:deriva 26s ease-in-out infinite alternate}
+    .orbe{animation:flota 9s ease-in-out infinite} .orbe.o2{animation-delay:-4s;animation-duration:11s}
+    .card{animation:entra .8s cubic-bezier(.2,.8,.2,1) backwards}
+    .card::before{animation:barra 8s linear infinite}
+    .card>*{animation:sube .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.15s + var(--i,0)*.07s)}
+    .card>.avwrap{animation:sube .6s cubic-bezier(.2,.8,.2,1) backwards,ang 6s linear infinite,flotita 5s ease-in-out infinite;animation-delay:.15s,0s,0s}
+    .btn::after{animation:brillo 4.5s ease-in-out 1.6s infinite}
+    .badge::before{animation:late 2s ease-out infinite}
+    .badge.wait::before{animation-duration:3.2s}
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover:hover){ body::after{animation:suelo 5s linear infinite} }
+  @media (prefers-reduced-motion: reduce){ .card{transform:none!important} .card>*{transform:none!important} }
+</style>
+</head>
+<body>
+<button id="tema" class="tema" type="button" aria-label="Cambiar tema"></button>
+<main id="app" aria-live="polite">
+  <!-- Se muestra mientras se consulta el enlace (también en modo directo) -->
+  <div class="center"><div class="spin"></div><p>Cargando…</p></div>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  var id = (new URLSearchParams(location.search).get('id') || '').trim().toLowerCase();
+
+  /* ---- Helpers (todo se inserta con textContent: sin riesgo de inyección HTML) ---- */
+  function h(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  function pintar() { app.replaceChildren.apply(app, arguments); }
+  function urlValida(u) {
+    try { var x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; }
+    catch (e) { return false; }
+  }
+  function cargando(texto) {
+    var w = h('div', 'center');
+    w.append(h('div', 'spin'), h('p', null, texto));
+    pintar(w);
+  }
+  function pantalla(titulo, texto, conReintento) {
+    var c = h('div', 'card alt');
+    c.append(h('h2', null, titulo), h('p', null, texto));
+    if (conReintento) {
+      var b = h('button', 'btn', 'Reintentar');
+      b.onclick = init;
+      c.append(b);
+    }
+    pintar(c);
+  }
+  function noEncontrado() {
+    document.title = 'Enlace no encontrado';
+    pantalla('Enlace no encontrado', 'Este enlace no existe o fue retirado. Revisa que esté completo o consulta con quien te lo compartió.');
+  }
+  function errorRed() {
+    pantalla('No se pudo cargar', 'Hubo un problema de conexión al consultar la entrega. Revisa tu internet e inténtalo de nuevo.', true);
+  }
+
+  /* ---- Fecha de entrega destacada ---- */
+  function formatoFecha(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return '';
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.toLocaleDateString('es-HN', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function bloqueFecha(texto, raw) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    ['width:18', 'height:18', 'viewBox:0 0 24 24', 'fill:none', 'stroke:currentColor', 'stroke-width:2',
+     'stroke-linecap:round', 'stroke-linejoin:round', 'aria-hidden:true'].forEach(function (p) {
+      var i = p.indexOf(':'); svg.setAttribute(p.slice(0, i), p.slice(i + 1));
+    });
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z');
+    svg.append(path);
+    var w = h('div', 'fecha'), s = h('span', null, 'Fecha de entrega: ');
+    s.append(h('b', null, texto));
+    var cu = h('span', 'cuenta');
+    s.append(cu);
+    w.append(svg, s);
+    iniciarCuenta(cu, raw);
+    return w;
+  }
+
+  /* ---- Utilidades de interacción ---- */
+  var sinContar = new URLSearchParams(location.search).get('nc') === '1';
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function mini(texto, tag) {
+    var e = h(tag || 'button', 'mini', texto);
+    if (!tag) e.type = 'button';
+    return e;
+  }
+
+  // Devuelve la URL "incrustable" de YouTube o Google Drive; vacío si el recurso no se puede incrustar.
+  function embedUrl(u) {
+    try {
+      var x = new URL(u), host = x.hostname.replace(/^www\./, ''), m, yt = 'https://www.youtube-nocookie.com/embed/';
+      if (host === 'youtu.be' && /^\/[\w-]{6,}$/.test(x.pathname)) return yt + x.pathname.slice(1);
+      if (host === 'youtube.com' || host === 'm.youtube.com') {
+        var v = x.searchParams.get('v');
+        if (x.pathname === '/watch' && v && /^[\w-]{6,}$/.test(v)) return yt + v;
+        m = /^\/(embed|shorts|live)\/([\w-]{6,})/.exec(x.pathname);
+        if (m) return yt + m[2];
+      }
+      if (host === 'drive.google.com') {
+        m = /\/file\/d\/([\w-]+)/.exec(x.pathname);
+        if (m) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function abrirVisor(visor, url, titulo) {
+    var src = embedUrl(url);
+    if (!src) return;
+    var f = document.createElement('iframe');
+    f.src = src; f.title = titulo; f.loading = 'lazy'; f.allowFullscreen = true;
+    f.allow = 'fullscreen; picture-in-picture; encrypted-media';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    var barra = h('div', 'barra'), x = mini('Cerrar visor');
+    x.onclick = function () { visor.replaceChildren(); visor.hidden = true; };
+    barra.append(h('span', null, titulo), x);
+    visor.replaceChildren(f, barra);
+    visor.hidden = false;
+    visor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function copiarTexto(texto, boton) {
+    var ok = function () {
+      var t = boton.textContent; boton.textContent = '¡Copiado!';
+      setTimeout(function () { boton.textContent = t; }, 1600);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(ok, function () { window.prompt('Copia el enlace:', texto); });
+    } else { window.prompt('Copia el enlace:', texto); }
+  }
+
+  // QR: la librería se descarga solo cuando alguien toca "Código QR" (así la página inicial sigue siendo rápida).
+  function cargarQR(cb) {
+    if (window.qrcode) return cb(true);
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+    s.onload = function () { cb(!!window.qrcode); };
+    s.onerror = function () { cb(false); };
+    document.head.append(s);
+  }
+  function mostrarQR(caja, texto) {
+    if (!caja.hidden) { caja.hidden = true; return; }
+    cargarQR(function (ok) {
+      caja.replaceChildren();
+      if (!ok) { caja.append(h('p', 'msg', 'No se pudo cargar el generador de QR. Revisa tu conexión.')); caja.hidden = false; return; }
+      var q = window.qrcode(0, 'M'); q.addData(texto); q.make();
+      var n = q.getModuleCount(), d = '';
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+      var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+      svg.setAttribute('viewBox', '-2 -2 ' + (n + 4) + ' ' + (n + 4));
+      svg.setAttribute('shape-rendering', 'crispEdges');
+      svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Código QR de este enlace');
+      p.setAttribute('d', d); p.setAttribute('fill', '#000');
+      svg.append(p); caja.append(svg); caja.hidden = false;
+    });
+  }
+
+  // Cuenta regresiva hasta el final del día de la fecha de entrega (hora local del visitante).
+  function iniciarCuenta(el, fechaStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fechaStr || '');
+    if (!m) return;
+    var fin = new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59), t;
+    function tick() {
+      var ms = fin - new Date();
+      if (ms <= 0) { el.textContent = ''; clearInterval(t); return; }
+      var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600),
+          mm = Math.floor(s % 3600 / 60), ss = s % 60;
+      el.textContent = 'Faltan ' + (d ? d + ' d ' : '') + pad(hh) + ' h ' + pad(mm) + ' min ' + pad(ss) + ' s';
+    }
+    t = setInterval(tick, 1000); tick();
+  }
+
+  // Compartir, QR, WhatsApp y correo
+  function herramientas(perfil, en) {
+    var w = h('div', 'herr'), qr = h('div', 'qr'), cont = h('div');
+    var titulo = (en.titulo || 'Entrega') + ' — ' + perfil.nombre;
+    var enlace = location.origin + location.pathname + '?id=' + encodeURIComponent(id);
+    qr.hidden = true;
+    var bs = mini('Compartir');
+    bs.onclick = function () {
+      if (navigator.share) navigator.share({ title: titulo, url: enlace }).catch(function () {});
+      else copiarTexto(enlace, bs);
+    };
+    var bq = mini('Código QR');
+    bq.onclick = function () { mostrarQR(qr, enlace); };
+    w.append(bs, bq);
+    var tel = (perfil.whatsapp || '').replace(/\D/g, '');
+    if (tel) {
+      var wa = mini('WhatsApp', 'a');
+      wa.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent('Hola, le escribo sobre: ' + titulo);
+      wa.target = '_blank'; wa.rel = 'noopener noreferrer';
+      w.append(wa);
+    }
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(perfil.correo || '')) {
+      var co = mini('Correo', 'a');
+      co.href = 'mailto:' + perfil.correo + '?subject=' + encodeURIComponent(titulo);
+      w.append(co);
+    }
+    cont.style.textAlign = 'center';
+    cont.append(w, qr);
+    return cont;
+  }
+
+  /* ---- Vista puente (tipo Link in Bio) ---- */
+  function puente(perfil, en, listo) {
+    document.title = (en.titulo || 'Entrega') + ' — ' + perfil.nombre;
+    var c = h('div', 'card');
+
+    // Foto de perfil, con iniciales como respaldo si no hay foto o falla la carga
+    function iniciales() {
+      var partes = perfil.nombre.split(/\s+/).filter(Boolean);
+      var t = (partes[0] || '?')[0] + (partes.length > 1 ? partes[partes.length - 1][0] : '');
+      return h('div', 'avatar ini', t.toUpperCase());
+    }
+    if (perfil.foto && urlValida(perfil.foto)) {
+      var img = h('img', 'avatar');
+      img.alt = 'Foto de ' + perfil.nombre;
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = function () { img.replaceWith(iniciales()); };
+      img.src = perfil.foto;
+      c.append(img);
+    } else {
+      c.append(iniciales());
+    }
+
+    c.append(h('h1', null, perfil.nombre));
+    if (perfil.carrera) c.append(h('p', 'carrera', perfil.carrera));
+    if (perfil.universidad) c.append(h('p', 'uni', perfil.universidad));
+    c.append(h('hr', 'sep'));
+    if (en.asignatura) c.append(h('p', 'asig', en.asignatura));
+    c.append(h('p', 'titulo', en.titulo || 'Entrega'));
+    var fe = formatoFecha(en.fecha);
+    if (fe) c.append(bloqueFecha(fe, en.fecha));
+
+    if (listo) {
+      c.append(h('span', 'badge ok', 'Disponible'));
+      c.append(h('p', 'msg', en.mensaje || 'El material está listo para revisar.'));
+
+      var visor = h('div', 'visor');
+      visor.hidden = true;
+      c.append(visor);
+
+      var a = h('a', 'btn', 'Abrir material');
+      a.href = en.destino;
+      if (en.abrir === 'misma') { a.target = '_self'; }
+      else { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      c.append(a);
+
+      if (embedUrl(en.destino)) {
+        var v = h('button', 'btn sec', 'Ver aquí mismo');
+        v.type = 'button';
+        v.onclick = function () { abrirVisor(visor, en.destino, en.titulo || 'Material'); };
+        c.append(v);
+      }
+
+      var extra = (Array.isArray(en.recursos) ? en.recursos : []).filter(function (r) { return r && urlValida(r.u); });
+      if (extra.length) {
+        c.append(h('p', 'asig mas', 'Más recursos'));
+        var ul = h('ul', 'recursos');
+        extra.forEach(function (r) {
+          var li = h('li'), acc = h('span', 'acc');
+          if (embedUrl(r.u)) {
+            var vb = mini('Ver aquí');
+            vb.onclick = function () { abrirVisor(visor, r.u, r.t || 'Recurso'); };
+            acc.append(vb);
+          }
+          var ab = mini('Abrir', 'a');
+          ab.href = r.u; ab.target = '_blank'; ab.rel = 'noopener noreferrer';
+          acc.append(ab);
+          li.append(h('span', 'n', r.t || 'Recurso'), acc);
+          ul.append(li);
+        });
+        c.append(ul);
+      }
+    } else {
+      c.append(h('span', 'badge wait', 'En proceso de subida'));
+      var av = h('div', 'aviso');
+      av.append(h('strong', null, 'Material pendiente'),
+        document.createTextNode(en.mensaje || 'El material aún se está cargando. Vuelve a abrir este mismo enlace en unos minutos.'));
+      c.append(av);
+      var b = h('a', 'btn', 'Aún no disponible');
+      b.setAttribute('aria-disabled', 'true');
+      b.style.marginTop = '16px';
+      c.append(b);
+    }
+    c.append(herramientas(perfil, en));
+    var herr = h('p', 'pie');
+    [['Herramientas para la clase', 'clase.html'], ['Convertir imágenes', 'imagenes.html']].forEach(function (x, i) {
+      if (i) herr.append(' · ');
+      var l = h('a', null, x[0]); l.href = x[1]; herr.append(l);
+    });
+    c.append(herr);
+    if (perfil.pie) c.append(h('p', 'pie', perfil.pie));
+    pintar(c);
+  }
+
+  /* ---- Tema claro / oscuro (se recuerda en este navegador) ---- */
+  (function () {
+    var btn = document.getElementById('tema'), raiz = document.documentElement;
+    function aplicar(t) {
+      raiz.setAttribute('data-theme', t);
+      btn.textContent = t === 'dark' ? '☀' : '☾';
+      btn.setAttribute('aria-label', t === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    }
+    var guardado = '';
+    try { guardado = localStorage.getItem('tema') || ''; } catch (e) {}
+    aplicar(guardado || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    btn.onclick = function () {
+      var n = raiz.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      aplicar(n);
+      try { localStorage.setItem('tema', n); } catch (e) {}
+    };
+  })();
+
+  /* ---- Flujo principal ---- */
+  async function init() {
+    if (!id) return noEncontrado();
+    cargando('Cargando…');
+    var data;
+    try {
+      var ctl = new AbortController();
+      var t = setTimeout(function () { ctl.abort(); }, 15000);
+      // contar=1 suma una visita (el panel usa nc=1 en "Probar" para no contarse a sí mismo)
+      var r = await fetch(CONFIG.API_URL + '?id=' + encodeURIComponent(id) + (sinContar ? '' : '&contar=1'), { signal: ctl.signal });
+      clearTimeout(t);
+      data = await r.json();
+    } catch (e) { return errorRed(); }
+    if (!data || !data.ok) return errorRed();
+
+    var en = data.enlace;
+    if (!en) return noEncontrado();
+
+    // "Listo" = marcado como disponible Y con una URL válida.
+    var listo = en.estado === 'disponible' && urlValida(en.destino);
+
+    if (en.modo === 'directo' && listo) {
+      cargando('Redirigiendo…');
+      window.location.replace(en.destino);
+      return;
+    }
+    // Modo puente, o modo directo sin destino válido / aún pendiente → respaldo seguro: puente.
+    puente(data.perfil, en, listo);
+  }
+
+  /* ---- Efectos visuales: esferas, entrada escalonada, inclinación 3D y parallax ---- */
+  (function () {
+    var root = document.documentElement, host = document.getElementById('app');
+    var calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!calma) ['o1', 'o2'].forEach(function (c) {
+      var o = document.createElement('div'); o.className = 'orbe ' + c; o.setAttribute('aria-hidden', 'true'); document.body.append(o);
+    });
+    function preparar() { // cuando aparece una tarjeta nueva: anillo del avatar y orden de entrada
+      var c = host.querySelector('.card:not(.fx)'); if (!c) return;
+      c.classList.add('fx');
+      var av = c.querySelector(':scope > .avatar');
+      if (av) { var w = document.createElement('div'); w.className = 'avwrap'; av.replaceWith(w); w.append(av); }
+      Array.prototype.forEach.call(c.children, function (el, i) { el.style.setProperty('--i', i); });
+    }
+    new MutationObserver(preparar).observe(host, { childList: true }); preparar();
+
+    if (fino && !calma) {
+      var raf = 0, ev = null;
+      var lim = function (v) { return Math.max(-1, Math.min(1, v)); };
+      var mover = function () {
+        raf = 0;
+        var nx = ev.clientX / innerWidth * 2 - 1, ny = ev.clientY / innerHeight * 2 - 1;
+        root.style.setProperty('--px', nx.toFixed(3)); root.style.setProperty('--py', ny.toFixed(3));
+        var c = host.querySelector('.card.fx'); if (!c) return;
+        var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        var dentro = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+        c.style.setProperty('--ry', ((dentro ? lim((x - .5) * 2) * 7 : nx * 3)).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', ((dentro ? -lim((y - .5) * 2) * 6 : -ny * 2.5)).toFixed(2) + 'deg');
+        c.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        c.style.setProperty('--go', dentro ? '1' : '0');
+      };
+      addEventListener('pointermove', function (e) { ev = e; if (!raf) raf = requestAnimationFrame(mover); }, { passive: true });
+      document.addEventListener('pointerleave', function () {
+        var c = host.querySelector('.card.fx'); if (c) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--go', '0'); }
+      });
+    }
+    var tb = document.getElementById('tema');
+    if (tb) tb.addEventListener('click', function () { root.classList.add('cambia'); setTimeout(function () { root.classList.remove('cambia'); }, 600); });
+  })();
+
+  init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var t;try{t=localStorage.getItem('tema');}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
+<title>Convertidor de imágenes</title>
+<style>
+  :root{--bg:#eef1f4;--card:#fff;--ink:#1b2a41;--mut:#5a6577;--line:#dde2e9;--ac:#0f766e;--acx:#0b5d57;--ok:#0f6b4a;--bad:#b42318}
+  :root[data-theme="dark"]{--bg:#0e1522;--card:#162033;--ink:#eaf0f8;--mut:#98a6bb;--line:#26334a;--ac:#2fb5a8;--acx:#52cbbf;--ok:#6fd9a8;--bad:#ff8a80}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;border-top:4px solid var(--ac);padding:20px;margin-bottom:16px}
+  h1{margin:0 0 6px;font:600 1.4rem/1.3 Georgia,serif} p{margin:0 0 10px} .mut{color:var(--mut);font-size:.9rem}
+  label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
+  select,input[type=range]{width:100%} select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+  input[type=range]{accent-color:var(--ac)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  button,.btn{font-family:inherit;font-size:.92rem;font-weight:600;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+  .pri{background:var(--ac);border-color:var(--ac);color:#fff} .pri:hover{background:var(--acx)} button:disabled{opacity:.5;cursor:default}
+  :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+  .drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer;color:var(--mut)}
+  .drop.on,.drop:hover{border-color:var(--ac);color:var(--ac)} .drop input{display:none}
+  .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)} .it:first-child{border-top:0}
+  .it img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--line);flex:none}
+  .it .t{flex:1;min-width:0} .it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ahorro{color:var(--ok);font-weight:600} .peor{color:var(--bad);font-weight:600}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;justify-content:space-between}
+  a{color:var(--ac)}
+
+  /* Identidad visual compartida: aurora, relieve y entrada suave */
+  body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(30px);
+    background:radial-gradient(38% 32% at 18% 18%,rgba(15,118,110,.26),transparent 70%),radial-gradient(34% 30% at 85% 14%,rgba(99,102,241,.2),transparent 70%),radial-gradient(40% 34% at 70% 90%,rgba(245,158,11,.13),transparent 70%)}
+  :root[data-theme="dark"] body::before{background:radial-gradient(38% 32% at 18% 18%,rgba(47,181,168,.28),transparent 70%),radial-gradient(34% 30% at 85% 14%,rgba(99,102,241,.28),transparent 70%),radial-gradient(40% 34% at 70% 90%,rgba(245,158,11,.12),transparent 70%)}
+  .box{border-radius:18px;box-shadow:0 26px 44px -30px rgba(15,23,42,.5),0 8px 16px -12px rgba(15,23,42,.25);transition:translate .2s,box-shadow .2s}
+  .box:hover{translate:0 -2px}
+  .pri{background:linear-gradient(135deg,var(--ac),var(--acx));box-shadow:0 10px 18px -10px var(--ac)}
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes sube{from{opacity:0;translate:0 18px}}
+    .box{animation:sube .6s cubic-bezier(.2,.8,.2,1) backwards}
+    .box:nth-child(2){animation-delay:.08s}.box:nth-child(3){animation-delay:.16s}.box:nth-child(4){animation-delay:.24s}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box">
+    <h1>Convertidor de imágenes</h1>
+    <p class="mut">Cambia el formato, la calidad y el tamaño de tus imágenes. Todo se procesa en tu dispositivo: las imágenes no se suben a ningún servidor. Úsalo con imágenes tuyas o que tengas permiso de usar.</p>
+    <label class="drop" id="drop"><input id="file" type="file" accept="image/*" multiple>Toca para elegir imágenes, o arrástralas aquí (hasta 20)</label>
+  </div>
+
+  <div class="box">
+    <div class="grid">
+      <div><label for="fmt">Formato de salida</label>
+        <select id="fmt"><option value="image/jpeg">JPG (fotos, más liviano)</option><option value="image/webp">WebP (moderno, muy liviano)</option><option value="image/png">PNG (sin pérdida, permite transparencia)</option></select></div>
+      <div><label for="tam">Ancho máximo</label>
+        <select id="tam"><option value="0">Tamaño original</option><option value="3840">3840 px (4K)</option><option value="1920" selected>1920 px (Full HD)</option><option value="1280">1280 px</option><option value="800">800 px</option><option value="480">480 px (miniatura)</option></select></div>
+    </div>
+    <label for="cal">Calidad: <b id="calv">85</b>%</label>
+    <input id="cal" type="range" min="10" max="100" value="85">
+    <p class="mut" id="nota" style="margin-top:8px"></p>
+  </div>
+
+  <div class="box" id="res" hidden>
+    <div id="lista"></div>
+    <div class="row"><span class="mut" id="total"></span><button class="pri" id="todos" type="button">Descargar todas</button></div>
+  </div>
+  <p class="mut"><a href="./">Volver al inicio</a> · <a href="clase.html">Herramientas para la clase</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  var items = [], corrida = 0, timer;
+  var EXT = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' };
+
+  function kb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
+  function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function agregar(files) {
+    var nuevos = Array.prototype.filter.call(files, function (f) { return /^image\//.test(f.type) && f.size < 30 * 1048576; });
+    items = items.concat(nuevos.map(function (f) { return { file: f }; })).slice(0, 20);
+    procesar();
+  }
+
+  async function procesar() {
+    var mi = ++corrida, tipo = $('fmt').value, ancho = +$('tam').value, q = +$('cal').value / 100;
+    $('res').hidden = !items.length;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      try {
+        if (!it.bmp) it.bmp = await createImageBitmap(it.file); // respeta la orientación de la foto
+        var esc = ancho && it.bmp.width > ancho ? ancho / it.bmp.width : 1;
+        var w = Math.round(it.bmp.width * esc), hh = Math.round(it.bmp.height * esc);
+        var cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
+        var cx = cv.getContext('2d');
+        if (tipo === 'image/jpeg') { cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, hh); } // JPG no tiene transparencia
+        cx.imageSmoothingQuality = 'high'; cx.drawImage(it.bmp, 0, 0, w, hh);
+        var blob = await new Promise(function (ok) { cv.toBlob(ok, tipo, q); });
+        if (mi !== corrida) return; // cambiaron las opciones mientras se procesaba
+        if (it.url) URL.revokeObjectURL(it.url);
+        it.blob = blob; it.w = w; it.h = hh; it.tipo = tipo; it.url = URL.createObjectURL(blob); it.error = false;
+      } catch (e) { it.error = true; }
+    }
+    if (mi === corrida) pintar();
+  }
+
+  function nombre(it) {
+    return it.file.name.replace(/\.[^.]+$/, '') + '-' + it.w + 'x' + it.h + '.' + EXT[it.tipo];
+  }
+  function bajar(it) { var a = document.createElement('a'); a.href = it.url; a.download = nombre(it); document.body.append(a); a.click(); a.remove(); }
+
+  function pintar() {
+    var lista = $('lista'), antes = 0, despues = 0;
+    lista.replaceChildren();
+    items.forEach(function (it, idx) {
+      var f = h('div', 'it');
+      if (it.error || !it.blob) { f.append(h('div', 't', it.file.name + ' — no se pudo procesar')); lista.append(f); return; }
+      antes += it.file.size; despues += it.blob.size;
+      var im = h('img'); im.src = it.url; im.alt = '';
+      var t = h('div', 't'), cambio = Math.round(100 * (1 - it.blob.size / it.file.size));
+      t.append(h('b', null, it.file.name), h('span', 'mut', it.bmp.width + '×' + it.bmp.height + ' → ' + it.w + '×' + it.h + ' · ' + kb(it.file.size) + ' → ' + kb(it.blob.size) + ' '),
+        h('span', cambio >= 0 ? 'ahorro' : 'peor', cambio >= 0 ? '(−' + cambio + '%)' : '(+' + (-cambio) + '%)'));
+      var d = h('button', 'pri', 'Descargar'); d.type = 'button'; d.onclick = function () { bajar(it); };
+      var q = h('button', null, '✕'); q.type = 'button'; q.title = 'Quitar'; q.setAttribute('aria-label', 'Quitar ' + it.file.name);
+      q.onclick = function () { if (it.url) URL.revokeObjectURL(it.url); items.splice(idx, 1); $('res').hidden = !items.length; pintar(); };
+      f.append(im, t, d, q); lista.append(f);
+    });
+    $('total').textContent = items.length + (items.length === 1 ? ' imagen · ' : ' imágenes · ') + kb(antes) + ' → ' + kb(despues);
+  }
+
+  function nota() {
+    var t = $('fmt').value;
+    $('nota').textContent = t === 'image/png' ? 'PNG no usa el control de calidad: conserva todo el detalle. Para ahorrar espacio reduce el ancho o usa WebP/JPG.'
+      : t === 'image/webp' ? 'WebP logra archivos más livianos con la misma calidad visual.' : 'JPG: las zonas transparentes se rellenan de blanco. Sugerencia: 80–90% mantiene buena calidad.';
+    $('calv').textContent = $('cal').value; $('cal').disabled = t === 'image/png';
+  }
+  function cambio() { nota(); clearTimeout(timer); timer = setTimeout(procesar, 250); }
+
+  $('file').onchange = function () { agregar(this.files); this.value = ''; };
+  ['fmt', 'tam'].forEach(function (i) { $(i).onchange = cambio; });
+  $('cal').oninput = cambio;
+  $('todos').onclick = function () { items.filter(function (it) { return it.blob; }).forEach(function (it, i) { setTimeout(function () { bajar(it); }, i * 350); }); };
+  var dz = $('drop');
+  ['dragenter', 'dragover'].forEach(function (e) { dz.addEventListener(e, function (ev) { ev.preventDefault(); dz.classList.add('on'); }); });
+  ['dragleave', 'drop'].forEach(function (e) { dz.addEventListener(e, function (ev) { ev.preventDefault(); dz.classList.remove('on'); }); });
+  dz.addEventListener('drop', function (ev) { agregar(ev.dataTransfer.files); });
+  nota();
+})();
+</script>
+</body>
+</html>

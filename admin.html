@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel — Gestor de enlaces</title>
+<style>
+  :root{--bg:#eef1f4;--card:#fff;--ink:#1b2a41;--mut:#5a6577;--line:#dde2e9;--ac:#0f766e;--acx:#0b5d57;--bad:#b42318;--okbg:#e3f4ec;--ok:#0f6b4a;--wabg:#fff3d6;--wa:#7a5200}
+  @media (prefers-color-scheme: dark){:root{--bg:#0e1522;--card:#162033;--ink:#eaf0f8;--mut:#98a6bb;--line:#26334a;--ac:#2fb5a8;--acx:#52cbbf;--bad:#ff8a80;--okbg:#10352a;--ok:#6fd9a8;--wabg:#3a2c0f;--wa:#f1c46a}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+  h1{margin:0;font:600 1.35rem Georgia,serif}
+  h2{margin:0 0 12px;font:600 1.05rem system-ui,sans-serif}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+  label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+  input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  button{padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+  button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+  button.pri:hover{background:var(--acx)}
+  button.del{color:var(--bad)}
+  button:disabled{opacity:.5;cursor:wait}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+  .item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+  .item code{font-size:.85rem;background:var(--bg);padding:2px 7px;border-radius:6px}
+  .item .t{font-weight:650}
+  .item .d{color:var(--mut);font-size:.85rem;word-break:break-all;margin:4px 0 10px}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .quick select{width:auto;padding:7px 10px}
+  .tag{font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:999px}
+  .tag.ok{background:var(--okbg);color:var(--ok)} .tag.wait{background:var(--wabg);color:var(--wa)}
+  .hint{color:var(--mut);font-size:.82rem;margin:4px 0 0}
+  .rrow{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;margin-top:8px}
+  @media(max-width:560px){.rrow{grid-template-columns:1fr}}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+  #toast.on{opacity:1}
+  #login{max-width:360px;margin:12vh auto 0}
+  .err{color:var(--bad);font-size:.9rem;min-height:1.3em;margin:8px 0 0}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Acceso con PIN -->
+  <section id="login" class="box">
+    <h1>Panel de enlaces</h1>
+    <label for="pin">PIN de administrador</label>
+    <input id="pin" type="password" autocomplete="current-password" placeholder="Tu PIN">
+    <p class="err" id="loginErr"></p>
+    <div class="acts"><button class="pri" id="btnEntrar">Entrar</button></div>
+  </section>
+
+  <!-- Panel -->
+  <section id="panel" class="hide">
+    <header>
+      <h1>Gestor de enlaces</h1>
+      <button id="btnSalir">Cerrar sesión</button>
+    </header>
+
+    <div class="box">
+      <h2>Mis enlaces</h2>
+      <input id="buscar" type="search" placeholder="Buscar por ID, título o asignatura" aria-label="Buscar enlaces">
+      <div id="lista" style="margin-top:12px"></div>
+      <p class="hint" id="vacio">Aún no hay enlaces. Crea el primero abajo.</p>
+    </div>
+
+    <div class="box">
+      <h2 id="formTitulo">Nuevo enlace</h2>
+      <div class="row">
+        <div>
+          <label for="f_id">ID del enlace (parte fija de la URL)</label>
+          <input id="f_id" placeholder="expo-1" maxlength="40">
+          <p class="hint">Minúsculas, números, - y _. No se puede cambiar al editar.</p>
+        </div>
+        <div>
+          <label for="f_asignatura">Asignatura</label>
+          <input id="f_asignatura" placeholder="Metodología de la investigación" maxlength="120">
+        </div>
+      </div>
+      <label for="f_titulo">Título de la entrega</label>
+      <input id="f_titulo" placeholder="Exposición 1: Marco teórico" maxlength="120">
+      <label for="f_destino">URL de destino (YouTube, Drive, OneDrive…)</label>
+      <input id="f_destino" type="url" placeholder="https://drive.google.com/…">
+      <label>Recursos adicionales (opcional: video, PDF, presentación…)</label>
+      <div id="recursos"></div>
+      <div class="acts" style="margin-top:8px"><button type="button" id="btnRecurso">+ Agregar recurso</button></div>
+      <p class="hint">YouTube y los archivos de Google Drive se pueden ver dentro de la página puente.</p>
+      <div class="row">
+        <div>
+          <label for="f_modo">Modo de apertura</label>
+          <select id="f_modo">
+            <option value="puente">Puente (foto, datos y botón)</option>
+            <option value="directo">Directo (redirige sin mostrar nada)</option>
+          </select>
+        </div>
+        <div>
+          <label for="f_estado">Estado</label>
+          <select id="f_estado">
+            <option value="pendiente">En carga / Próximamente</option>
+            <option value="disponible">Disponible</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="f_abrir">Botón del puente abre en</label>
+          <select id="f_abrir">
+            <option value="nueva">Nueva pestaña</option>
+            <option value="misma">Misma ventana</option>
+          </select>
+        </div>
+        <div>
+          <label for="f_mensaje">Mensaje (opcional)</label>
+          <input id="f_mensaje" placeholder="Se sube hoy a las 8:00 p. m." maxlength="300">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="f_fecha">Fecha de entrega (opcional)</label>
+          <input id="f_fecha" type="date">
+          <p class="hint">Se muestra destacada en la página puente.</p>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="pri" id="btnGuardar">Guardar enlace</button>
+        <button id="btnNuevo">Limpiar formulario</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Mi perfil (se muestra en la página puente)</h2>
+      <div class="row">
+        <div><label for="p_nombre">Nombre</label><input id="p_nombre" maxlength="150"></div>
+        <div><label for="p_carrera">Carrera o título</label><input id="p_carrera" maxlength="150"></div>
+      </div>
+      <div class="row">
+        <div><label for="p_universidad">Universidad</label><input id="p_universidad" maxlength="150"></div>
+        <div><label for="p_pie">Texto al pie</label><input id="p_pie" maxlength="150"></div>
+      </div>
+      <div class="row">
+        <div><label for="p_whatsapp">WhatsApp (con código de país, opcional)</label><input id="p_whatsapp" maxlength="30" placeholder="50499999999"></div>
+        <div><label for="p_correo">Correo de contacto (opcional)</label><input id="p_correo" type="email" maxlength="150"></div>
+      </div>
+      <label for="p_foto">URL de la foto de perfil</label>
+      <input id="p_foto" type="url" placeholder="https://drive.google.com/thumbnail?id=TU_ID&sz=w400">
+      <p class="hint">Si la foto falta o no carga, se muestran tus iniciales.</p>
+      <div class="acts"><button class="pri" id="btnPerfil">Guardar perfil</button></div>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  var PIN = sessionStorage.getItem('pin') || '';
+  var enlaces = [], editando = null;
+
+  /* ---- Utilidades ---- */
+  function toast(t) {
+    var el = $('toast'); el.textContent = t; el.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+  function h(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  // Enlace público fijo: la carpeta donde está admin.html (GitHub Pages sirve index.html solo)
+  function linkPublico(id) {
+    var u = new URL('./', location.href);
+    u.search = '?id=' + encodeURIComponent(id);
+    return u.href;
+  }
+  function copiar(texto) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(function () { toast('Enlace copiado'); },
+        function () { window.prompt('Copia el enlace:', texto); });
+    } else { window.prompt('Copia el enlace:', texto); }
+  }
+  async function api(accion, datos) {
+    // text/plain evita el "preflight" CORS, que Apps Script no soporta
+    var r = await fetch(CONFIG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ pin: PIN, accion: accion }, datos || {}))
+    });
+    return r.json();
+  }
+  async function llamar(accion, datos, botones) {
+    (botones || []).forEach(function (b) { b.disabled = true; });
+    try {
+      var r = await api(accion, datos);
+      if (!r.ok) { toast(r.error || 'Error'); if (r.error === 'PIN incorrecto') salir(); return null; }
+      enlaces = r.enlaces; pintarLista(); llenarPerfil(r.perfil);
+      return r;
+    } catch (e) { toast('Error de conexión'); return null; }
+    finally { (botones || []).forEach(function (b) { b.disabled = false; }); }
+  }
+
+  /* ---- Sesión ---- */
+  function salir() {
+    PIN = ''; sessionStorage.removeItem('pin');
+    $('panel').classList.add('hide'); $('login').classList.remove('hide');
+  }
+  async function entrar() {
+    PIN = $('pin').value || PIN;
+    $('loginErr').textContent = '';
+    if (!PIN) { $('loginErr').textContent = 'Escribe tu PIN.'; return; }
+    $('btnEntrar').disabled = true;
+    try {
+      var r = await api('listar');
+      if (!r.ok) { $('loginErr').textContent = r.error || 'No se pudo entrar'; PIN = ''; return; }
+      sessionStorage.setItem('pin', PIN);
+      enlaces = r.enlaces; pintarLista(); llenarPerfil(r.perfil);
+      $('login').classList.add('hide'); $('panel').classList.remove('hide');
+    } catch (e) { $('loginErr').textContent = 'No se pudo conectar. Revisa API_URL en config.js.'; }
+    finally { $('btnEntrar').disabled = false; }
+  }
+
+  /* ---- Lista de enlaces ---- */
+  function guardarRapido(en, cambios) {
+    return llamar('guardar', { enlace: Object.assign({}, en, cambios) }).then(function (r) { if (r) toast('Cambios guardados'); });
+  }
+  function selector(opciones, valor, onChange) {
+    var s = document.createElement('select');
+    opciones.forEach(function (o) {
+      var op = h('option', null, o[1]); op.value = o[0]; if (o[0] === valor) op.selected = true; s.append(op);
+    });
+    s.onchange = function () { onChange(s.value); };
+    return s;
+  }
+  function pintarLista() {
+    var cont = $('lista'); cont.replaceChildren();
+    $('vacio').classList.toggle('hide', enlaces.length > 0);
+    var filtro = ($('buscar').value || '').trim().toLowerCase();
+    enlaces.filter(function (en) {
+      return !filtro || (en.id + ' ' + en.titulo + ' ' + en.asignatura).toLowerCase().indexOf(filtro) >= 0;
+    }).forEach(function (en) {
+      var it = h('div', 'item'), top = h('div', 'top');
+      var izq = h('div');
+      izq.append(h('div', 't', en.titulo || '(sin título)'), h('code', null, '?id=' + en.id));
+      top.append(izq, h('span', 'tag ' + (en.estado === 'disponible' ? 'ok' : 'wait'),
+        en.estado === 'disponible' ? 'Disponible' : 'En carga'));
+      it.append(top, h('div', 'd', en.destino || 'Sin URL de destino todavía'));
+      var vis = (en.visitas || 0) + (en.visitas === 1 ? ' visita' : ' visitas');
+      var ul = en.ultima ? new Date(en.ultima) : null;
+      if (ul && !isNaN(ul)) vis += ' · última: ' + ul.toLocaleString('es-HN', { dateStyle: 'medium', timeStyle: 'short' });
+      it.append(h('div', 'hint', vis));
+
+      var q = h('div', 'quick');
+      q.append(
+        selector([['puente', 'Modo puente'], ['directo', 'Modo directo']], en.modo,
+          function (v) { guardarRapido(en, { modo: v }); }),
+        selector([['pendiente', 'En carga'], ['disponible', 'Disponible']], en.estado,
+          function (v) { guardarRapido(en, { estado: v }); })
+      );
+      var bc = h('button', null, 'Copiar enlace'); bc.onclick = function () { copiar(linkPublico(en.id)); };
+      var bp = h('button', null, 'Probar'); bp.onclick = function () { window.open(linkPublico(en.id) + '&nc=1', '_blank', 'noopener'); };
+      var bdup = h('button', null, 'Duplicar'); bdup.onclick = function () { duplicar(en); };
+      var be = h('button', null, 'Editar'); be.onclick = function () { editar(en); };
+      var bd = h('button', 'del', 'Eliminar');
+      bd.onclick = function () {
+        if (confirm('¿Eliminar "' + en.id + '"? El enlace que ya entregaste dejará de funcionar.'))
+          llamar('eliminar', { id: en.id }).then(function (r) { if (r) toast('Enlace eliminado'); });
+      };
+      q.append(bc, bp, be, bdup, bd);
+      it.append(q); cont.append(it);
+    });
+  }
+
+  /* ---- Formulario de enlace ---- */
+  var CAMPOS = ['id', 'titulo', 'asignatura', 'destino', 'modo', 'estado', 'mensaje', 'abrir', 'fecha'];
+  function limpiarForm() {
+    editando = null;
+    CAMPOS.forEach(function (c) { $('f_' + c).value = ''; });
+    $('f_modo').value = 'puente'; $('f_estado').value = 'pendiente'; $('f_abrir').value = 'nueva';
+    $('f_id').disabled = false; $('formTitulo').textContent = 'Nuevo enlace';
+    setRecursos([]);
+  }
+  function editar(en) {
+    editando = en.id;
+    CAMPOS.forEach(function (c) { $('f_' + c).value = en[c] || ''; });
+    $('f_id').disabled = true; $('formTitulo').textContent = 'Editando: ' + en.id;
+    setRecursos(en.recursos);
+    $('f_id').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  async function guardarForm() {
+    var en = {};
+    CAMPOS.forEach(function (c) { en[c] = $('f_' + c).value.trim(); });
+    if (editando) en.id = editando;
+    en.recursos = getRecursos();
+    var r = await llamar('guardar', { enlace: en }, [$('btnGuardar')]);
+    if (r) {
+      toast('Guardado. Enlace: ' + linkPublico(en.id.toLowerCase()));
+      copiar(linkPublico(en.id.toLowerCase()));
+      limpiarForm();
+    }
+  }
+
+  /* ---- Recursos adicionales y duplicar ---- */
+  function filaRecurso(r) {
+    var f = h('div', 'rrow');
+    var t = document.createElement('input'); t.className = 'rt'; t.maxLength = 40; t.placeholder = 'Nombre (ej. Presentación PDF)'; t.value = (r && r.t) || '';
+    var u = document.createElement('input'); u.className = 'ru'; u.type = 'url'; u.placeholder = 'https://…'; u.value = (r && r.u) || '';
+    var x = h('button', 'del', 'Quitar'); x.type = 'button'; x.onclick = function () { f.remove(); };
+    f.append(t, u, x);
+    $('recursos').append(f);
+  }
+  function setRecursos(lista) {
+    $('recursos').replaceChildren();
+    (Array.isArray(lista) ? lista : []).forEach(filaRecurso);
+  }
+  function getRecursos() {
+    return Array.prototype.map.call($('recursos').querySelectorAll('.rrow'), function (f) {
+      return { t: f.querySelector('.rt').value.trim(), u: f.querySelector('.ru').value.trim() };
+    }).filter(function (r) { return r.u; });
+  }
+  function duplicar(en) {
+    limpiarForm();
+    CAMPOS.forEach(function (c) { if (c !== 'id') $('f_' + c).value = en[c] || ''; });
+    setRecursos(en.recursos);
+    $('f_estado').value = 'pendiente';
+    $('f_id').value = en.id + '-copia';
+    $('formTitulo').textContent = 'Nuevo enlace (copia de ' + en.id + ')';
+    $('f_id').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('f_id').focus();
+    toast('Cambia el ID y guarda para crear la copia');
+  }
+
+  /* ---- Perfil ---- */
+  var PERFIL = ['nombre', 'carrera', 'universidad', 'foto', 'pie', 'whatsapp', 'correo'];
+  function llenarPerfil(p) { if (p) PERFIL.forEach(function (k) { $('p_' + k).value = p[k] || ''; }); }
+  async function guardarPerfil() {
+    var p = {};
+    PERFIL.forEach(function (k) { p[k] = $('p_' + k).value.trim(); });
+    var r = await llamar('perfil', { perfil: p }, [$('btnPerfil')]);
+    if (r) toast('Perfil guardado');
+  }
+
+  /* ---- Eventos ---- */
+  $('btnEntrar').onclick = entrar;
+  $('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') entrar(); });
+  $('btnSalir').onclick = salir;
+  $('btnGuardar').onclick = guardarForm;
+  $('btnNuevo').onclick = limpiarForm;
+  $('btnPerfil').onclick = guardarPerfil;
+  $('buscar').addEventListener('input', pintarLista);
+  $('btnRecurso').onclick = function () { filaRecurso(); };
+
+  if (PIN) entrar(); // reanuda la sesión de esta pestaña
+})();
+</script>
+</body>
+</html>
